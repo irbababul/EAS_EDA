@@ -217,7 +217,7 @@ def show_profile(df_asli, labels):
 def page_beranda(raw, X, var):
     st.title(f"📊 {JUDUL}")
     st.subheader(SUBJUDUL)
-    st.caption("Tugas Taek: EAS Sains Data · UPN “Veteran” Jawa Timur")
+    st.caption("Tugas Taek)
     # cols = st.columns(len(ANGGOTA))
     # for c, (n, npm) in zip(cols, ANGGOTA):
     #     c.info(f"**{n}**\n\n{npm}")
