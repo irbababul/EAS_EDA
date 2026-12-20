@@ -28,7 +28,7 @@ ANGGOTA = [
     ("Muhammad Irbabul Salas", "25083010055"),
     ("Muhammad Fauzan Kamaludin", "25083010068"),
 ]
-CSV_NAME = "DATA EDAAN CLEAN.csv"
+CSV_NAME = "DATA_EDAAN_CLEAN.csv"
 COLS = ['timestamp', 'persetujuan', 'nama', 'npm', 'fakultas', 'prodi', 'universitas',
         'no_wa', 'usia', 'status_tinggal', 'metode_bayar_fav', 'pemasukan',
         'jam_nongkrong', 'frekuensi_paylater', 'pengeluaran_total',
