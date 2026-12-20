@@ -217,8 +217,8 @@ def show_profile(df_asli, labels):
 def page_beranda(raw, X, var):
     st.title(f"📊 {JUDUL}")
     st.subheader(SUBJUDUL)
-    st.caption("EAS Sains Data · UPN “Veteran” Jawa Timur")
-    cols = st.columns(len(ANGGOTA))
+    st.caption("Tugas Taek: EAS Sains Data · UPN “Veteran” Jawa Timur")
+    # cols = st.columns(len(ANGGOTA))
     # for c, (n, npm) in zip(cols, ANGGOTA):
     #     c.info(f"**{n}**\n\n{npm}")
     st.markdown("### Latar belakang")
@@ -235,7 +235,7 @@ def page_beranda(raw, X, var):
     sd = eval_dbscan(X).iloc[0]
     st.success(f"Model terbaik: **DBSCAN (ε = 1.0, MinPts = 3)** — Silhouette {sd.iloc[4]:.4f}, "
                f"DBI {sd.iloc[5]:.4f}, CHI {sd.iloc[6]:.2f}, 6 klaster.")
-    st.markdown("### Alur penelitian")
+    st.markdown("### Alur pengerjaban")
     st.markdown("`Pengumpulan data (Google Forms, 150 responden)` → `Preprocessing (encoding + Min-Max)` → "
                 "`Reduksi dimensi (PCA, 5 komponen)` → `Clustering (K-Medoids, DBSCAN, Agglomerative)` → "
                 "`Evaluasi (Silhouette, DBI, CHI)` → `Profiling klaster` → `Kesimpulan`")
