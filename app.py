@@ -219,8 +219,8 @@ def page_beranda(raw, X, var):
     st.subheader(SUBJUDUL)
     st.caption("EAS Sains Data · UPN “Veteran” Jawa Timur")
     cols = st.columns(len(ANGGOTA))
-    for c, (n, npm) in zip(cols, ANGGOTA):
-        c.info(f"**{n}**\n\n{npm}")
+    # for c, (n, npm) in zip(cols, ANGGOTA):
+    #     c.info(f"**{n}**\n\n{npm}")
     st.markdown("### Latar belakang")
     st.write("Pembayaran digital (e-wallet, mobile banking, QRIS) membuat batas psikologis saat berbelanja "
              "semakin kabur dibanding uang tunai (*pain of paying*). Penelitian sebelumnya umumnya memakai "
