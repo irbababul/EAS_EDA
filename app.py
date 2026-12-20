@@ -218,9 +218,9 @@ def page_beranda(raw, X, var):
     st.title(f"📊 {JUDUL}")
     st.subheader(SUBJUDUL)
     st.caption("Tugas Taek")
-    # cols = st.columns(len(ANGGOTA))
-    # for c, (n, npm) in zip(cols, ANGGOTA):
-    #     c.info(f"**{n}**\n\n{npm}")
+    cols = st.columns(len(ANGGOTA))
+    for c, (n, npm) in zip(cols, ANGGOTA):
+        c.info(f"**{n}**\n\n{npm}")
     st.markdown("### Latar belakang")
     st.write("Pembayaran digital (e-wallet, mobile banking, QRIS) membuat batas psikologis saat berbelanja "
              "semakin kabur dibanding uang tunai (*pain of paying*). Penelitian sebelumnya umumnya memakai "
@@ -545,9 +545,9 @@ def main():
     halaman = st.sidebar.radio("Navigasi", [
         "🏠 Beranda", "🔎 EDA", "⚙️ Preprocessing & PCA", "🔵 K-Medoids",
         "🟣 DBSCAN", "🌳 Agglomerative", "🏆 Perbandingan & Kesimpulan"])
-    st.sidebar.markdown("---")
-    for n, npm in ANGGOTA:
-        st.sidebar.caption(f"{n} · {npm}")
+    # st.sidebar.markdown("---")
+    # for n, npm in ANGGOTA:
+    #     st.sidebar.caption(f"{n} · {npm}")
 
     if halaman.endswith("Beranda"):
         page_beranda(raw, X, var)
