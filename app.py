@@ -324,14 +324,8 @@ def page_beranda(raw, X, var):
     st.markdown(
         f"""<style>
         .stApp {{
-            background-color: #F4F6F9;
             background-image: linear-gradient(rgba(244,246,249,.45), rgba(244,246,249,.45)), url("{BG_URL}");
-            background-size: cover, contain; background-repeat: no-repeat, no-repeat;
-            background-position: center, center; background-attachment: fixed, fixed;
-        }}
-        .block-container {{
-            background: rgba(244,246,249,.90); border-radius: 18px;
-            padding: 2rem 2.2rem 3rem 2.2rem; box-shadow: 0 8px 30px rgba(20,33,61,.10);
+            background-size: cover; background-position: center; background-attachment: fixed;
         }}
         </style>""",
         unsafe_allow_html=True,
