@@ -161,17 +161,27 @@ def show_fig(fig):
     plt.close(fig)
 
 
-def pca_scatter(X, labels, title, medoids=None, outside_legend=True):
+def pca_scatter(X, labels, title, medoids=None, outside_legend=True, var=None):
     """Scatter PCA persis seperti notebook: seaborn, palette Set1, s=100, style=cluster."""
     order = sorted(set(labels))
     fig = plt.figure(figsize=(9, 6))
-    sns.scatterplot(x=X[:, 0], y=X[:, 1], hue=labels, hue_order=order, style=labels, style_order=order,
-                    palette='Set1', s=100)
+    sns.scatterplot(
+        x=X[:, 0], y=X[:, 1], hue=labels, hue_order=order,
+        style=labels, style_order=order, palette='Set1', s=100
+    )
     if medoids is not None:
-        plt.scatter(X[medoids, 0], X[medoids, 1], c='yellow', marker='X', s=250, edgecolor='black', label='Medoids')
+        plt.scatter(
+            X[medoids, 0], X[medoids, 1], c='yellow', marker='X',
+            s=250, edgecolor='black', label='Medoids'
+        )
+    xlabel = 'Komponen Utama 1 (PCA 1)'
+    ylabel = 'Komponen Utama 2 (PCA 2)'
+    if var is not None and len(var) >= 2:
+        xlabel += f' ({var[0]:.1f}%)'
+        ylabel += f' ({var[1]:.1f}%)'
     plt.title(title, fontsize=14, fontweight='bold')
-    plt.xlabel('Komponen Utama 1 (PCA 1)')
-    plt.ylabel('Komponen Utama 2 (PCA 2)')
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
     if outside_legend:
         plt.legend(title='Cluster', bbox_to_anchor=(1.05, 1), loc='upper left')
     else:
@@ -181,12 +191,16 @@ def pca_scatter(X, labels, title, medoids=None, outside_legend=True):
     return fig
 
 
-def show_metrics(X, labels):
+def show_metrics(X, labels, show_noise=True):
     s, d, c = metrics(X, labels)
     n = len(set(labels)) - (1 if -1 in labels else 0)
-    a, b, c2, d2, e = st.columns(5)
-    a.metric("Jumlah klaster", n)
-    b.metric("Noise (-1)", int((labels == -1).sum()))
+    if show_noise:
+        a, b, c2, d2, e = st.columns(5)
+        a.metric("Jumlah klaster", n)
+        b.metric("Noise (-1)", int((labels == -1).sum()))
+    else:
+        a, c2, d2, e = st.columns(4)
+        a.metric("Jumlah klaster", n)
     c2.metric("Silhouette ↑", "N/A" if np.isnan(s) else f"{s:.4f}")
     d2.metric("Davies-Bouldin ↓", "N/A" if np.isnan(d) else f"{d:.4f}")
     e.metric("Calinski-Harabasz ↑", "N/A" if np.isnan(c) else f"{c:.2f}")
@@ -382,7 +396,7 @@ def page_preprocessing(df_asli, enc, var):
 4. **Min-Max Scaler** — semua fitur numerik ke rentang 0–1 agar tidak ada variabel yang mendominasi jarak.
 5. **PCA 5 komponen** — mengatasi *curse of dimensionality* pada 18 fitur hasil encoding.
 """)
-    st.latex(r"x_{scaled}=\frac{x-x_{min}}{x_{max}-x_{min}}")
+    st.latex(r"x_{scaled}=rac{x-x_{min}}{x_{max}-x_{min}}")
     c1, c2 = st.columns(2)
     c1.markdown("**Data setelah encoding + scaling**")
     c1.dataframe(enc.head(10).round(3), width="stretch")
@@ -397,21 +411,52 @@ def page_preprocessing(df_asli, enc, var):
     st.info(f"Lima komponen utama mempertahankan **{var.sum():.2f}%** informasi data asli.")
 
 
-def page_kmedoids(df_asli, X):
+def page_kmedoids(df_asli, X, var=None):
     st.header("K-Medoids")
-    st.write("Algoritma partisi (PAM) yang memakai **titik data nyata (medoid)** sebagai pusat klaster, "
-             "sehingga lebih tahan terhadap outlier dibanding K-Means. Jarak: Euclidean.")
+    st.write(
+        "Algoritma partisi (PAM) yang memakai **titik data nyata (medoid)** sebagai pusat klaster, "
+        "sehingga lebih tahan terhadap outlier dibanding K-Means. Jarak: Euclidean."
+    )
     st.latex(r"d(x_i,v_j)=\sqrt{\sum_{m=1}^{d}(x_{im}-v_{jm})^2}")
+
     ev = eval_kmedoids(X)
     st.markdown("**Evaluasi nilai k**")
     st.dataframe(ev, hide_index=True, width="stretch")
-    fig = px.line(ev, x='Jumlah Klaster (k)', y=ILABEL['Silhouette'], markers=True, title="Silhouette per k")
+
+    fig = px.line(
+        ev, x='Jumlah Klaster (k)', y=ILABEL['Silhouette'],
+        markers=True, title="Silhouette per k"
+    )
+    fig.update_xaxes(dtick=1, tickmode='linear')
     fig.update_layout(height=320)
     st.plotly_chart(fig, width="stretch")
+
+    st.caption(
+        "Catatan trade-off: k = 6 unggul pada Silhouette & DBI, sedangkan k = 2 memiliki "
+        "Calinski-Harabasz lebih tinggi—pertimbangkan ukuran dan makna tiap segmen."
+    )
+
     k = st.slider("Pilih k", 2, 6, 6)
     labels, med = kmedoids(X, k)
-    show_metrics(X, labels)
-    show_fig(pca_scatter(X, labels, f"Visualisasi Klaster K-Medoids (k={k})", medoids=med, outside_legend=False))
+    show_metrics(X, labels, show_noise=False)
+
+    sizes = (
+        pd.Series(labels)
+        .value_counts()
+        .sort_index()
+        .rename_axis("Cluster")
+        .reset_index(name="Jumlah Anggota")
+    )
+    sizes["Cluster"] = sizes["Cluster"].map(cluster_name)
+    sizes["Medoid (idx)"] = med
+    st.dataframe(sizes, hide_index=True, width="stretch")
+
+    show_fig(
+        pca_scatter(
+            X, labels, f"Visualisasi Klaster K-Medoids (k={k})",
+            medoids=med, outside_legend=True, var=var
+        )
+    )
     show_profile(df_asli, labels)
 
 
@@ -545,9 +590,6 @@ def main():
     halaman = st.sidebar.radio("Navigasi", [
         "🏠 Beranda", "🔎 EDA", "⚙️ Preprocessing & PCA", "🔵 K-Medoids",
         "🟣 DBSCAN", "🌳 Agglomerative", "🏆 Perbandingan & Kesimpulan"])
-    # st.sidebar.markdown("---")
-    # for n, npm in ANGGOTA:
-    #     st.sidebar.caption(f"{n} · {npm}")
 
     if halaman.endswith("Beranda"):
         page_beranda(raw, X, var)
@@ -556,7 +598,7 @@ def main():
     elif "Preprocessing" in halaman:
         page_preprocessing(df_asli, enc, var)
     elif "K-Medoids" in halaman:
-        page_kmedoids(df_asli, X)
+        page_kmedoids(df_asli, X, var)
     elif "DBSCAN" in halaman:
         page_dbscan(df_asli, X)
     elif "Agglomerative" in halaman:
