@@ -702,7 +702,7 @@ def main():
         ]
         label_btn = "🙈 Sembunyikan Menu Lain"
 
-    halaman = st.sidebar.radio("Navigasi", menu)
+    halaman = st.sidebar.radio("Navigasi", menu, label_visibility="collapsed")
 
     if st.sidebar.button(label_btn):
         st.session_state.hide_menu = not st.session_state.hide_menu
