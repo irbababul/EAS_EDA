@@ -329,9 +329,8 @@ def page_beranda(raw, X, var):
             background-size: cover, contain; background-repeat: no-repeat, no-repeat;
             background-position: center, center; background-attachment: fixed, fixed;
         }}
-        .block-container {{
-            background: rgba(244,246,249,.90); border-radius: 18px;
-            padding: 2rem 2.2rem 3rem 2.2rem; box-shadow: 0 8px 30px rgba(20,33,61,.10);
+        [data-testid="stMain"], section.main {{
+            background: rgba(244,246,249,.90);
         }}
         </style>""",
         unsafe_allow_html=True,
