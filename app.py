@@ -134,6 +134,11 @@ st.markdown(
     [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {{ border-left-color: #2E9E5B; }}
     [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {{ border-left-color: #D98E04; }}
     [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) {{ border-left-color: #C2410C; }}
+    /* Nilai metrik panjang turun ke baris berikutnya, tidak dipotong titik-titik */
+    [data-testid="stMetricValue"], [data-testid="stMetricValue"] > div {{
+        white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+        line-height: 1.2; overflow-wrap: anywhere;
+    }}
     </style>""",
     unsafe_allow_html=True,
 )
