@@ -326,7 +326,7 @@ def page_beranda(raw, X, var):
         .stApp {{
             background-color: #F4F6F9;
             background-image: linear-gradient(rgba(244,246,249,.45), rgba(244,246,249,.45)), url("{BG_URL}");
-            background-size: cover, contain; background-repeat: no-repeat, no-repeat;
+            background-size: cover, cover; background-repeat: no-repeat, no-repeat;
             background-position: center, center; background-attachment: fixed, fixed;
         }}
         [data-testid="stMain"], section.main {{
