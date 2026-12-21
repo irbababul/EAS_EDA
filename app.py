@@ -231,7 +231,7 @@ def show_profile(df_asli, labels):
 def page_beranda(raw, X, var):
     st.title(f"📊 {JUDUL}")
     st.subheader(SUBJUDUL)
-    st.caption("Tugas Taek")
+    st.caption("Akhirnya Liburrrrr")
     cols = st.columns(len(ANGGOTA))
     for c, (n, npm) in zip(cols, ANGGOTA):
         c.info(f"**{n}**\n\n{npm}")
