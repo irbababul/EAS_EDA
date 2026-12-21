@@ -20,6 +20,97 @@ from sklearn.preprocessing import MinMaxScaler
 st.set_page_config(page_title="EAS Clustering Perilaku Konsumtif", page_icon="📊", layout="wide")
 sns.set_theme(style="whitegrid")  # sama seperti notebook
 
+# ----------------------------------------------------------------- TAMPILAN (UI)
+# Warna: ink #14213D, teal #0F766E, amber #D98E04, latar #F4F6F9
+px.defaults.template = "plotly_white"
+px.defaults.color_discrete_sequence = ["#0F766E", "#D98E04", "#14213D", "#C2410C", "#6D5BD0", "#2E86AB"]
+
+STYLE = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"], .stApp, .stMarkdown, p, li, label, button, input, textarea {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.stApp { background: #F4F6F9; }
+.block-container { padding-top: 2.2rem; padding-bottom: 4rem; max-width: 1280px; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* Judul */
+h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; color: #14213D; letter-spacing: -0.02em; }
+h1 { font-weight: 800; font-size: 2.2rem; }
+h2 { font-weight: 700; padding-bottom: .45rem; border-bottom: 3px solid #0F766E; display: inline-block; }
+h3 { font-weight: 700; margin-top: 1.4rem; }
+
+/* Banner halaman awal */
+.hero {
+    background: linear-gradient(120deg, #14213D 0%, #1D3557 55%, #0F766E 100%);
+    border-radius: 18px; padding: 2.2rem 2.4rem; margin-bottom: 1.4rem;
+    box-shadow: 0 10px 30px rgba(20, 33, 61, .18);
+}
+.hero h1 { color: #fff; margin: 0 0 .35rem 0; font-size: 2.1rem; }
+.hero .sub { color: #CFE7E3; font-size: 1.1rem; font-weight: 500; margin: 0; }
+.hero .cap { color: #F2C35B; font-size: .9rem; margin-top: .9rem; font-weight: 600; }
+
+/* Kartu metrik */
+[data-testid="stMetric"] {
+    background: #FFFFFF; border: 1px solid #E3E8EF; border-left: 5px solid #0F766E;
+    border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(20, 33, 61, .06);
+}
+[data-testid="stMetricLabel"] { color: #5B6B82; font-weight: 600; }
+[data-testid="stMetricValue"] { color: #14213D; font-weight: 800; }
+
+/* Kotak info / sukses / peringatan */
+[data-testid="stAlert"] {
+    border-radius: 12px; border: 1px solid #E3E8EF; background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(20, 33, 61, .05);
+}
+[data-testid="stAlert"] p { color: #14213D; }
+
+/* Tab */
+.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid #D9E0EA; }
+.stTabs [data-baseweb="tab"] {
+    background: transparent; border-radius: 10px 10px 0 0; padding: 10px 18px; font-weight: 600; color: #5B6B82;
+}
+.stTabs [aria-selected="true"] { background: #FFFFFF; color: #0F766E; }
+.stTabs [data-baseweb="tab-highlight"] { background-color: #0F766E; }
+
+/* Tabel, grafik, dan gambar */
+[data-testid="stDataFrame"], [data-testid="stPlotlyChart"], [data-testid="stImage"] {
+    background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 6px;
+    box-shadow: 0 2px 8px rgba(20, 33, 61, .05);
+}
+[data-testid="stPyplot"] img, [data-testid="stImage"] img { border-radius: 10px; }
+
+/* Input */
+div[data-baseweb="select"] > div { border-radius: 10px; background: #FFFFFF; }
+.stSlider [data-baseweb="slider"] div[role="slider"] { background-color: #0F766E; box-shadow: none; }
+code { background: #E7F1F0; color: #0B5C56; border-radius: 6px; padding: 2px 6px; }
+
+/* Tombol */
+.stButton > button {
+    background: #0F766E; color: #fff; border: 0; border-radius: 10px; font-weight: 600; padding: .55rem 1rem;
+}
+.stButton > button:hover { background: #0B5C56; color: #fff; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] { background: linear-gradient(180deg, #14213D 0%, #0E1A31 100%); }
+section[data-testid="stSidebar"] * { color: #E8EEF7; }
+section[data-testid="stSidebar"] h1 { color: #FFFFFF; font-size: 1.35rem; font-weight: 800; }
+section[data-testid="stSidebar"] [role="radiogroup"] { gap: 4px; }
+section[data-testid="stSidebar"] [role="radiogroup"] > label {
+    background: rgba(255, 255, 255, .05); border-radius: 10px; padding: 9px 12px; width: 100%;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {
+    background: #0F766E; box-shadow: inset 4px 0 0 #F2C35B;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] > label > div:first-child { display: none; }
+section[data-testid="stSidebar"] .stButton > button { background: #F2C35B; color: #14213D; width: 100%; }
+section[data-testid="stSidebar"] .stButton > button:hover { background: #E3B040; color: #14213D; }
+</style>
+"""
+st.markdown(STYLE, unsafe_allow_html=True)
+
 # ----------------------------------------------------------------- KONFIGURASI
 JUDUL = "Clustering Profil Perilaku Konsumtif Mahasiswa"
 SUBJUDUL = "Perbandingan K-Medoids, DBSCAN, dan Agglomerative Clustering"
@@ -229,9 +320,14 @@ def show_profile(df_asli, labels):
 
 # ----------------------------------------------------------------- HALAMAN
 def page_beranda(raw, X, var):
-    st.title(f"📊 {JUDUL}")
-    st.subheader(SUBJUDUL)
-    st.caption("Akhirnya Liburrrrr")
+    st.markdown(
+        f"""<div class="hero">
+        <h1>📊 {JUDUL}</h1>
+        <p class="sub">{SUBJUDUL}</p>
+        <p class="cap">Akhirnya Liburrrrr</p>
+        </div>""",
+        unsafe_allow_html=True,
+    )
     cols = st.columns(len(ANGGOTA))
     for c, (n, npm) in zip(cols, ANGGOTA):
         c.info(f"**{n}**\n\n{npm}")
