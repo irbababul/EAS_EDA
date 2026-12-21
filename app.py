@@ -396,7 +396,7 @@ def page_preprocessing(df_asli, enc, var):
 4. **Min-Max Scaler** — semua fitur numerik ke rentang 0–1 agar tidak ada variabel yang mendominasi jarak.
 5. **PCA 5 komponen** — mengatasi *curse of dimensionality* pada 18 fitur hasil encoding.
 """)
-    st.latex(r"x_{scaled}=rac{x-x_{min}}{x_{max}-x_{min}}")
+    st.latex(r"x_{scaled}=\frac{x-x_{min}}{x_{max}-x_{min}}")
     c1, c2 = st.columns(2)
     c1.markdown("**Data setelah encoding + scaling**")
     c1.dataframe(enc.head(10).round(3), width="stretch")
@@ -587,9 +587,24 @@ def main():
         st.sidebar.error("Ada nilai kategori yang tidak dikenali saat encoding. Cek penulisan kategori pada CSV.")
         st.stop()
 
-    halaman = st.sidebar.radio("Navigasi", [
-        "🏠 Beranda", "🔎 EDA", "⚙️ Preprocessing & PCA", "🔵 K-Medoids",
-        "🟣 DBSCAN", "🌳 Agglomerative", "🏆 Perbandingan & Kesimpulan"])
+    if "hide_menu" not in st.session_state:
+        st.session_state.hide_menu = False
+
+    if st.session_state.hide_menu:
+        menu = ["🏠 Beranda", "🔵 K-Medoids", "🟣 DBSCAN", "🌳 Agglomerative"]
+        label_btn = "👁️ Tampilkan Semua Menu"
+    else:
+        menu = [
+            "🏠 Beranda", "🔎 EDA", "⚙️ Preprocessing & PCA", "🔵 K-Medoids",
+            "🟣 DBSCAN", "🌳 Agglomerative", "🏆 Perbandingan & Kesimpulan"
+        ]
+        label_btn = "🙈 Sembunyikan Menu Lain"
+
+    halaman = st.sidebar.radio("Navigasi", menu)
+
+    if st.sidebar.button(label_btn):
+        st.session_state.hide_menu = not st.session_state.hide_menu
+        st.rerun()
 
     if halaman.endswith("Beranda"):
         page_beranda(raw, X, var)
