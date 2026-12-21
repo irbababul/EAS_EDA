@@ -372,7 +372,7 @@ def page_beranda(raw, X, var):
     a, b, c, d = st.columns(4)
     a.metric("Responden", len(raw))
     b.metric("Variabel", 15)
-    c.metric("Komponen PCA", f"5 ({var.sum():.2f}% variansi)")
+    c.metric("Komponen PCA", f"5 ({var.sum():.2f}%)")
     d.metric("Metode dibandingkan", 3)
     sd = eval_dbscan(X).iloc[0]
     st.success(f"Model terbaik: **DBSCAN (ε = 1.0, MinPts = 3)** — Silhouette {sd.iloc[4]:.4f}, "
