@@ -111,6 +111,33 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: #E3B040;
 """
 st.markdown(STYLE, unsafe_allow_html=True)
 
+BG_URL = "https://th.bing.com/th/id/OIP.plu9XLG_tfFexpEKawcxTQHaHa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+st.markdown(
+    f"""<style>
+    .stApp {{
+        background-color: #F4F6F9;
+        background-image: linear-gradient(rgba(244,246,249,.45), rgba(244,246,249,.45)), url("{BG_URL}");
+        background-size: cover, 100% 100%; background-repeat: no-repeat, no-repeat;
+        background-position: center, center; background-attachment: fixed, fixed;
+    }}
+    [data-testid="stMain"], section.main {{
+        background: rgba(244,246,249,.90);
+    }}
+    /* Kotak info/sukses/peringatan: putih solid + garis warna agar tidak menyatu dengan latar */
+    [data-testid="stAlert"], [data-testid="stAlert"] > div {{
+        background: #FFFFFF !important;
+    }}
+    [data-testid="stAlert"] {{
+        border: 1px solid #CBD5E1; border-left: 6px solid #0F766E;
+        box-shadow: 0 4px 14px rgba(20,33,61,.14);
+    }}
+    [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {{ border-left-color: #2E9E5B; }}
+    [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {{ border-left-color: #D98E04; }}
+    [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) {{ border-left-color: #C2410C; }}
+    </style>""",
+    unsafe_allow_html=True,
+)
+
 # ----------------------------------------------------------------- KONFIGURASI
 JUDUL = "Clustering Profil Perilaku Konsumtif Mahasiswa"
 SUBJUDUL = "Perbandingan K-Medoids, DBSCAN, dan Agglomerative Clustering"
@@ -320,21 +347,6 @@ def show_profile(df_asli, labels):
 
 # ----------------------------------------------------------------- HALAMAN
 def page_beranda(raw, X, var):
-    BG_URL = "https://th.bing.com/th/id/OIP.plu9XLG_tfFexpEKawcxTQHaHa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
-    st.markdown(
-        f"""<style>
-        .stApp {{
-            background-color: #F4F6F9;
-            background-image: linear-gradient(rgba(244,246,249,.45), rgba(244,246,249,.45)), url("{BG_URL}");
-            background-size: cover, 100% 100%; background-repeat: no-repeat, no-repeat;
-            background-position: center, center; background-attachment: fixed, fixed;
-        }}
-        [data-testid="stMain"], section.main {{
-            background: rgba(244,246,249,.90);
-        }}
-        </style>""",
-        unsafe_allow_html=True,
-    )
     st.markdown(
         f"""<div class="hero">
         <h1>📊 {JUDUL}</h1>
