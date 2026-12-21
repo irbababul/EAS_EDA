@@ -320,6 +320,16 @@ def show_profile(df_asli, labels):
 
 # ----------------------------------------------------------------- HALAMAN
 def page_beranda(raw, X, var):
+    BG_URL = "https://th.bing.com/th/id/OIP.plu9XLG_tfFexpEKawcxTQHaHa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+    st.markdown(
+        f"""<style>
+        .stApp {{
+            background-image: linear-gradient(rgba(244,246,249,.80), rgba(244,246,249,.80)), url("{BG_URL}");
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }}
+        </style>""",
+        unsafe_allow_html=True,
+    )
     st.markdown(
         f"""<div class="hero">
         <h1>📊 {JUDUL}</h1>
