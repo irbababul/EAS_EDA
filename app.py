@@ -107,19 +107,6 @@ section[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) 
 section[data-testid="stSidebar"] [role="radiogroup"] > label > div:first-child { display: none; }
 section[data-testid="stSidebar"] .stButton > button { background: #F2C35B; color: #14213D; width: 100%; }
 section[data-testid="stSidebar"] .stButton > button:hover { background: #E3B040; color: #14213D; }
-
-/* Header tiap halaman */
-.page-hero {
-    background: linear-gradient(120deg, #14213D 0%, #1D3557 55%, #0F766E 100%);
-    border-radius: 16px; padding: 1.4rem 1.8rem; margin-bottom: 1.2rem;
-    box-shadow: 0 8px 22px rgba(20, 33, 61, .16); display: flex; align-items: center; gap: 1rem;
-}
-.page-hero .ico {
-    font-size: 1.8rem; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
-    background: rgba(255, 255, 255, .12); border-radius: 14px; flex-shrink: 0;
-}
-.page-hero h1 { color: #fff; margin: 0; font-size: 1.6rem; font-weight: 800; }
-.page-hero .sub { color: #CFE7E3; font-size: .9rem; margin: .2rem 0 0 0; font-weight: 500; }
 </style>
 """
 st.markdown(STYLE, unsafe_allow_html=True)
@@ -331,14 +318,6 @@ def show_profile(df_asli, labels):
     c2.dataframe(t, width="stretch")
 
 
-def page_header(ikon, judul):
-    st.markdown(
-        f"""<div class="page-hero"><div class="ico">{ikon}</div>
-        <div><h1>{judul}</h1><p class="sub">{JUDUL}</p></div></div>""",
-        unsafe_allow_html=True,
-    )
-
-
 # ----------------------------------------------------------------- HALAMAN
 def page_beranda(raw, X, var):
     st.markdown(
@@ -491,7 +470,7 @@ EDA_ITEMS = [
 
 
 def page_eda(raw):
-    page_header("🔎", "Eksplorasi Data (EDA)")
+    st.header("Eksplorasi Data (EDA)")
     t1, t2 = st.tabs(["Visualisasi", "Data mentah"])
     with t2:
         st.dataframe(raw.drop(columns=['nama', 'npm', 'no_wa']), width="stretch")  # data pribadi disembunyikan
@@ -505,7 +484,7 @@ def page_eda(raw):
 
 
 def page_preprocessing(df_asli, enc, var):
-    page_header("⚙️", "Preprocessing & Reduksi Dimensi (PCA)")
+    st.header("Preprocessing & Reduksi Dimensi (PCA)")
     st.markdown("""
 1. **Pembersihan** — kolom identitas (timestamp, persetujuan, nama, NPM, fakultas, prodi, universitas, no. WA) dibuang; Kos & Kontrakan digabung (kontrakan hanya 2 data); label E-Wallet disingkat.
 2. **Ordinal encoding** — Likert (1–5) untuk impulsif & penyesalan belanja; frekuensi PayLater 0–3.
@@ -529,7 +508,7 @@ def page_preprocessing(df_asli, enc, var):
 
 
 def page_kmedoids(df_asli, X, var=None):
-    page_header("🔵", "K-Medoids")
+    st.header("K-Medoids")
     st.write(
         "Algoritma partisi (PAM) yang memakai **titik data nyata (medoid)** sebagai pusat klaster, "
         "sehingga lebih tahan terhadap outlier dibanding K-Means. Jarak: Euclidean."
@@ -578,7 +557,7 @@ def page_kmedoids(df_asli, X, var=None):
 
 
 def page_dbscan(df_asli, X):
-    page_header("🟣", "DBSCAN")
+    st.header("DBSCAN")
     st.write("*Density-Based Spatial Clustering of Applications with Noise*: membentuk klaster dari wilayah "
              "berkepadatan tinggi, tanpa perlu menentukan jumlah klaster, dan menandai titik di area jarang sebagai **noise (-1)**.")
     st.latex(r"N_{\epsilon}(p)=\{q\in D \mid d(p,q)\le\epsilon\}")
@@ -629,7 +608,7 @@ def page_dbscan(df_asli, X):
 
 
 def page_agg(df_asli, X):
-    page_header("🌳", "Agglomerative Clustering")
+    st.header("Agglomerative Clustering")
     st.write("Pendekatan hierarkis *bottom-up*: tiap titik dimulai sebagai klaster sendiri, lalu klaster terdekat "
              "digabung bertahap sesuai kriteria *linkage*. Hasilnya dapat dilihat pada dendrogram.")
     ev = eval_agg(X)
@@ -651,7 +630,7 @@ def page_agg(df_asli, X):
 
 
 def page_banding(df_asli, X):
-    page_header("🏆", "Perbandingan Model & Kesimpulan")
+    st.header("Perbandingan Model & Kesimpulan")
     lab_k, _ = kmedoids(X, 6)
     lab_d = DBSCAN(eps=1.0, min_samples=3).fit_predict(X)
     lab_a = AgglomerativeClustering(n_clusters=6, linkage='ward').fit_predict(X)
