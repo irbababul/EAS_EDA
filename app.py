@@ -20,6 +20,21 @@ from sklearn.preprocessing import MinMaxScaler
 st.set_page_config(page_title="EAS Clustering Perilaku Konsumtif", page_icon="📊", layout="wide")
 sns.set_theme(style="whitegrid")  # sama seperti notebook
 
+# Penyelarasan tampilan grafik (hanya gaya, bukan data)
+import plotly.io as pio
+plt.rcParams.update({
+    "axes.edgecolor": "#D9E0EA", "axes.labelcolor": "#14213D", "axes.titlecolor": "#14213D",
+    "xtick.color": "#46546B", "ytick.color": "#46546B", "grid.color": "#E3E8EF",
+    "figure.facecolor": "white", "axes.facecolor": "#FBFCFE", "figure.dpi": 110,
+    "axes.spines.top": False, "axes.spines.right": False,
+})
+pio.templates["plotly_white"].layout.update(
+    font=dict(family="Plus Jakarta Sans, sans-serif", color="#14213D"),
+    title=dict(font=dict(size=16, color="#14213D")),
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#FBFCFE",
+    margin=dict(l=40, r=30, t=60, b=40),
+)
+
 # ----------------------------------------------------------------- TAMPILAN (UI)
 # Warna: ink #14213D, teal #0F766E, amber #D98E04, latar #F4F6F9
 px.defaults.template = "plotly_white"
@@ -110,6 +125,110 @@ section[data-testid="stSidebar"] .stButton > button:hover { background: #E3B040;
 </style>
 """
 st.markdown(STYLE, unsafe_allow_html=True)
+
+STYLE2 = """
+<style>
+/* Latar dengan cahaya lembut */
+.stApp {
+    background:
+        radial-gradient(900px 420px at 95% -5%, rgba(15,118,110,.10), transparent 60%),
+        radial-gradient(700px 380px at -5% 0%, rgba(217,142,4,.08), transparent 55%),
+        #F4F6F9;
+}
+#MainMenu, footer { visibility: hidden; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #B8C4D4; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Banner */
+.hero {
+    position: relative; overflow: hidden; padding: 2.6rem 2.8rem; border-radius: 22px;
+    background:
+        radial-gradient(420px 260px at 88% 20%, rgba(242,195,91,.28), transparent 65%),
+        radial-gradient(520px 300px at 10% 120%, rgba(15,118,110,.55), transparent 65%),
+        linear-gradient(125deg, #0E1A31 0%, #14213D 50%, #12544F 100%);
+    box-shadow: 0 18px 40px rgba(14,26,49,.25);
+}
+.hero::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
+    border: 36px solid rgba(255,255,255,.06); border-radius: 50%;
+}
+.hero h1 { font-size: 2.4rem; line-height: 1.15; max-width: 880px; position: relative; z-index: 1; }
+.hero .sub { position: relative; z-index: 1; max-width: 760px; }
+.hero .cap {
+    display: inline-block; background: rgba(242,195,91,.16); border: 1px solid rgba(242,195,91,.5);
+    padding: 5px 14px; border-radius: 999px; position: relative; z-index: 1;
+}
+
+/* Judul bagian */
+h2 { border-bottom: 0; padding-left: 14px; border-left: 6px solid #0F766E; border-radius: 2px; line-height: 1.25; }
+h3 { position: relative; padding-bottom: 6px; }
+h3::after { content: ""; display: block; width: 44px; height: 3px; background: #D98E04; border-radius: 2px; margin-top: 6px; }
+
+/* Kartu metrik */
+[data-testid="stMetric"] {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFB 100%);
+    border: 1px solid #E3E8EF; border-left: 5px solid #0F766E; border-radius: 14px;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+[data-testid="stMetric"]:hover { box-shadow: 0 10px 24px rgba(20,33,61,.12); transform: translateY(-2px); }
+[data-testid="stColumn"]:nth-child(even) [data-testid="stMetric"] { border-left-color: #D98E04; }
+
+/* Alert berwarna sesuai jenis */
+[data-testid="stAlert"] { border-left: 5px solid #0F766E; border-radius: 14px; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { border-left-color: #2E9E5B; background: #F1FAF5; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { border-left-color: #D98E04; background: #FFF9EC; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { border-left-color: #C2410C; background: #FFF4EF; }
+
+/* Alur proses: kode inline menjadi chip */
+code {
+    background: #E7F1F0; border: 1px solid #BFDCD8; color: #0B5C56;
+    border-radius: 999px; padding: 3px 12px; font-size: .86em; font-weight: 600; display: inline-block; margin: 3px 0;
+}
+
+/* Rumus */
+.katex-display {
+    background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 14px 10px; margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(20,33,61,.05);
+}
+
+/* Teks pendukung */
+[data-testid="stCaptionContainer"] { color: #5B6B82; }
+.stMarkdown ul { padding-left: 1.2rem; }
+.stMarkdown li { margin-bottom: .35rem; line-height: 1.6; }
+.stMarkdown p { line-height: 1.7; color: #26324A; }
+
+/* Tab sebagai segmen */
+.stTabs [data-baseweb="tab-list"] { background: #E9EEF4; padding: 5px; border-radius: 12px; border-bottom: 0; width: fit-content; }
+.stTabs [data-baseweb="tab"] { border-radius: 9px; padding: 8px 20px; }
+.stTabs [aria-selected="true"] { box-shadow: 0 2px 8px rgba(20,33,61,.12); }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
+
+/* Kontrol input */
+.stSlider label, .stSelectbox label { font-weight: 700; color: #14213D; }
+div[data-baseweb="select"] > div { border: 1px solid #CBD5E1; min-height: 46px; }
+div[data-baseweb="select"] > div:focus-within { border-color: #0F766E; box-shadow: 0 0 0 3px rgba(15,118,110,.18); }
+.stSlider [data-testid="stSliderThumbValue"] { color: #0F766E; font-weight: 700; }
+.stButton > button { box-shadow: 0 4px 12px rgba(15,118,110,.25); }
+
+/* Grafik matplotlib */
+[data-testid="stImage"], [data-testid="stPyplot"] { text-align: center; }
+[data-testid="stImage"] img { background: #fff; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] { border-right: 1px solid rgba(255,255,255,.06); }
+section[data-testid="stSidebar"] h1 {
+    padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.07);
+    border-left: 5px solid #F2C35B; margin-bottom: .6rem;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] > label { padding: 11px 14px; font-weight: 600; border: 1px solid transparent; }
+section[data-testid="stSidebar"] [role="radiogroup"] > label:hover { background: rgba(255,255,255,.12); }
+section[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) { border-color: rgba(242,195,91,.5); }
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { font-size: .8rem; opacity: .7; }
+section[data-testid="stSidebar"] .stButton > button { box-shadow: none; }
+</style>
+"""
+st.markdown(STYLE2, unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- KONFIGURASI
 JUDUL = "Clustering Profil Perilaku Konsumtif Mahasiswa"
