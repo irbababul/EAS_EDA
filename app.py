@@ -598,21 +598,12 @@ def page_dbscan(df_asli, X):
     c2.info("**Border point**\n\nBukan core, tetapi berada dalam radius ε dari sebuah core point.")
     c3.info("**Noise**\n\nBukan core dan bukan border → label -1.")
 
-    st.subheader("1. Menentukan ε: k-distance plot")
-    ms_k = st.slider("k (jarak ke tetangga ke-k)", 2, 10, 3, key="kdist")
-    dist, _ = NearestNeighbors(n_neighbors=ms_k).fit(X).kneighbors(X)
-    kd = np.sort(dist[:, -1])
-    fig = px.line(y=kd, labels={'x': 'Titik (terurut)', 'y': f'Jarak ke tetangga ke-{ms_k}'}, title="k-distance plot")
-    fig.add_hline(y=1.0, line_dash='dash', line_color='red', annotation_text="ε = 1.0 (terpilih)")
-    fig.update_layout(height=340)
-    st.plotly_chart(fig, width="stretch")
-
-    st.subheader("2. Pencarian parameter (grid search)")
+    st.subheader("1. Pencarian parameter (grid search)")
     ev = eval_dbscan(X)
     st.dataframe(ev, hide_index=True, width="stretch")
     st.caption("Diurutkan berdasarkan Silhouette. ε = 1.0 menghasilkan 6 klaster tanpa noise untuk MinPts 3–6 (skor sama).")
 
-    st.subheader("3. Coba parameter sendiri")
+    st.subheader("2. Coba parameter sendiri")
     a, b = st.columns(2)
     eps = a.slider("Epsilon (ε)", 0.10, 2.00, 1.00, 0.05)
     ms = b.slider("MinPts", 2, 10, 3)
@@ -625,7 +616,7 @@ def page_dbscan(df_asli, X):
     show_fig(pca_scatter(X, labels, f"Visualisasi Klaster DBSCAN (eps={eps:g}, min_samples={ms})"))
     st.caption(f"Core point: {n_core} · Border point: {len(labels) - n_core - n_noise} · Noise: {n_noise}")
 
-    st.subheader("4. Profil klaster")
+    st.subheader("3. Profil klaster")
     show_profile(df_asli, labels)
     st.markdown("**Interpretasi (konfigurasi ε = 1.0, MinPts = 3)**")
     st.markdown("""
