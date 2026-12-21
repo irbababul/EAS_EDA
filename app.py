@@ -669,7 +669,7 @@ def main():
     LOGO_URL = "https://yt3.googleusercontent.com/ytc/AGIKgqOl75w_JQoxDhw8HWkdXj21jsk6tEyNiXoNPkxt=s900-c-k-c0x00ffffff-no-rj"
     st.sidebar.markdown(
         f'<h1><img src="{LOGO_URL}" referrerpolicy="no-referrer" alt="logo" '
-        'style="width:38px;height:38px;border-radius:0;object-fit:cover;vertical-align:middle;margin-right:10px;">'
+        'style="width:38px;height:38px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:10px;">'
         'MESSI LAGI EAS</h1>',
         unsafe_allow_html=True,
     )
