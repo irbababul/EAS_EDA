@@ -638,7 +638,48 @@ def page_dbscan(df_asli, X):
 - **Cluster 4 (rumah, Tunai)**: fokus kebutuhan dasar (transportasi), menghindari pembelian impulsif.
 - **Cluster 5 (rumah, Mobile Banking)**: paling sosial (nongkrong terlama) tetapi tanpa utang digital.
 """)
-    st.caption("Catatan: label nomor klaster bisa berbeda bila data/parameter berubah; cocokkan dengan tabel profil di atas.")
+    # st.caption("Catatan: label nomor klaster bisa berbeda bila data/parameter berubah; cocokkan dengan tabel profil di atas.")
+
+
+def page_dbscan(df_asli, X):
+    st.header("DBSCAN")
+    st.write("*Density-Based Spatial Clustering of Applications with Noise*: membentuk klaster dari wilayah "
+             "berkepadatan tinggi, tanpa perlu menentukan jumlah klaster, dan menandai titik di area jarang sebagai **noise (-1)**.")
+    st.latex(r"N_{\epsilon}(p)=\{q\in D \mid d(p,q)\le\epsilon\}")
+    c1, c2, c3 = st.columns(3)
+    c1.info("**Core point**\n\nPunya ≥ MinPts tetangga dalam radius ε.")
+    c2.info("**Border point**\n\nBukan core, tetapi berada dalam radius ε dari sebuah core point.")
+    c3.info("**Noise**\n\nBukan core dan bukan border → label -1.")
+
+    st.subheader("1. Pencarian parameter (grid search)")
+    ev = eval_dbscan(X)
+    st.dataframe(ev, hide_index=True, width="stretch")
+    st.caption("Diurutkan berdasarkan Silhouette. ε = 1.0 menghasilkan 6 klaster tanpa noise untuk MinPts 3–6 (skor sama).")
+
+    st.subheader("2. Coba parameter sendiri")
+    a, b = st.columns(2)
+    eps = a.slider("Epsilon (ε)", 0.10, 2.00, 1.00, 0.05)
+    ms = b.slider("MinPts", 2, 10, 3)
+    model = DBSCAN(eps=eps, min_samples=ms).fit(X)
+    labels = model.labels_
+    show_metrics(X, labels)
+    if len(set(labels)) < 2:
+        st.warning("Hanya satu klaster/semua noise — metrik tidak dapat dihitung. Coba ε lebih besar atau MinPts lebih kecil.")
+    n_core, n_noise = len(model.core_sample_indices_), int((labels == -1).sum())
+    show_fig(pca_scatter(X, labels, f"Visualisasi Klaster DBSCAN (eps={eps:g}, min_samples={ms})"))
+    # st.caption(f"Core point: {n_core} · Border point: {len(labels) - n_core - n_noise} · Noise: {n_noise}")
+
+    st.subheader("3. Profil klaster")
+    show_profile(df_asli, labels)
+    st.markdown("**Interpretasi (konfigurasi ε = 1.0, MinPts = 3)**")
+    st.markdown("""
+- **Cluster 0 (kos, Mobile Banking)**: pemasukan & pengeluaran tertinggi namun keuangan stabil.
+- **Cluster 1 (kos, Tunai)**: sangat konservatif, pengeluaran rendah, penyesalan belanja tinggi.
+- **Cluster 2 (kos, E-Wallet)**: konsumsi digital aktif dengan rasa bersalah pasca-belanja tertinggi.
+- **Cluster 3 (rumah, E-Wallet)**: impulsif tertinggi dan paling bergantung pada PayLater → rentan secara finansial.
+- **Cluster 4 (rumah, Tunai)**: fokus kebutuhan dasar (transportasi), menghindari pembelian impulsif.
+- **Cluster 5 (rumah, Mobile Banking)**: paling sosial (nongkrong terlama) tetapi tanpa utang digital.
+""")
 
 
 def page_agg(df_asli, X):
@@ -661,6 +702,17 @@ def page_agg(df_asli, X):
     plt.tight_layout()
     show_fig(fig)
     show_profile(df_asli, labels)
+
+    if lk == 'ward' and k == 6:
+        st.markdown("**Interpretasi (konfigurasi linkage = ward, k = 6)**")
+        st.markdown("""
+- **Cluster 0 (kos, E-Wallet)**: konsumsi digital aktif dengan jumlah e-wallet terbanyak dan penyesalan belanja tertinggi.
+- **Cluster 1 (rumah, E-Wallet)**: paling impulsif, paling sering memakai PayLater, dan sisa uang paling sedikit → rentan secara finansial.
+- **Cluster 2 (kos, Mobile Banking)**: pemasukan, pengeluaran, dan non-kebutuhan tertinggi, tetapi keuangan tetap stabil (sisa uang terbesar, penyesalan terendah).
+- **Cluster 3 (kos, Tunai)**: paling jarang nongkrong, perilaku impulsif rendah, dan sisa uang besar, tetapi penyesalan belanja tergolong tinggi.
+- **Cluster 4 (rumah, Mobile Banking)**: paling sosial (nongkrong terlama) dan impulsif tinggi, tetapi nominal PayLater nol.
+- **Cluster 5 (rumah, Tunai)**: pemasukan dan pengeluaran terendah, biaya transportasi tertinggi, dan paling tidak impulsif, tetapi nominal PayLater tertinggi.
+""")
 
 
 def page_banding(df_asli, X):
