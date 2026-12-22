@@ -741,7 +741,8 @@ def page_banding(df_asli, X):
 - **DBSCAN (ε = 1.0, MinPts = 3)** mengungguli K-Medoids pada ketiga metrik internal dan membentuk **6 profil konsumen**.
 - Mahasiswa pengguna **pembayaran digital** (e-wallet, mobile banking) cenderung lebih konsumtif, impulsif, dan lebih bergantung pada **PayLater** dibanding pengguna tunai.
 - **Status tempat tinggal** menentukan alokasi pengeluaran tetap (mis. transportasi lebih tinggi pada yang tinggal di rumah).
-- Temuan ini menjadi dasar program **literasi keuangan** yang menyasar kelompok rentan (mis. pengguna e-wallet yang tinggal di rumah dengan PayLater tinggi).""")
+- Temuan ini menjadi dasar program **literasi keuangan** yang menyasar kelompok rentan (mis. pengguna e-wallet yang tinggal di rumah dengan PayLater tinggi).
+""")
     st.markdown("### Keterbatasan")
     st.markdown("- Metrik internal dihitung pada ruang PCA 5 dimensi, bukan data asli.\n"
                 "- Sampel purposive 150 responden (45 FASILKOM, 15 per fakultas lain) sehingga tidak mewakili seluruh populasi mahasiswa.\n"
