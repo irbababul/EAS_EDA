@@ -587,6 +587,17 @@ def page_kmedoids(df_asli, X, var=None):
     )
     show_profile(df_asli, labels)
 
+    if k == 6:
+        st.markdown("**Interpretasi (konfigurasi k = 6)**")
+        st.markdown("""
+- **Cluster 0 (pemasukan terendah, hemat nominal)**: pemasukan dan pengeluaran paling rendah, tetapi porsi non-kebutuhan paling besar (±52% dari pengeluaran).
+- **Cluster 1 (pemasukan tertinggi, konsumtif)**: pemasukan, pengeluaran, non-kebutuhan, dan PayLater tertinggi, dengan sisa uang juga terbesar serta e-wallet terbanyak.
+- **Cluster 2 (menengah-bawah, sisa uang tipis)**: sisa uang paling sedikit dan penggunaan PayLater cukup sering, sehingga relatif rentan secara finansial.
+- **Cluster 3 (jarang nongkrong, pengeluaran terkendali)**: waktu nongkrong, transportasi, dan nominal non-kebutuhan paling rendah, tetapi sisa uangnya tetap kecil.
+- **Cluster 4 (pemasukan tinggi, relatif stabil)**: porsi non-kebutuhan paling kecil (±29%), sisa uang besar, dan PayLater tergolong rendah.
+- **Cluster 5 (sosial dan aktif belanja online, tanpa PayLater)**: nongkrong terlama, belanja online tersering, dan transportasi tertinggi, tetapi tidak memakai PayLater.
+""")
+
 
 def page_dbscan(df_asli, X):
     st.header("DBSCAN")
