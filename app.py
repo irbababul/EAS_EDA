@@ -614,7 +614,7 @@ def page_dbscan(df_asli, X):
         st.warning("Hanya satu klaster/semua noise — metrik tidak dapat dihitung. Coba ε lebih besar atau MinPts lebih kecil.")
     n_core, n_noise = len(model.core_sample_indices_), int((labels == -1).sum())
     show_fig(pca_scatter(X, labels, f"Visualisasi Klaster DBSCAN (eps={eps:g}, min_samples={ms})"))
-    st.caption(f"Core point: {n_core} · Border point: {len(labels) - n_core - n_noise} · Noise: {n_noise}")
+    # st.caption(f"Core point: {n_core} · Border point: {len(labels) - n_core - n_noise} · Noise: {n_noise}")
 
     st.subheader("3. Profil klaster")
     show_profile(df_asli, labels)
