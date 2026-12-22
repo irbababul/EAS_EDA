@@ -590,11 +590,11 @@ def page_kmedoids(df_asli, X, var=None):
     if k == 6:
         st.markdown("**Interpretasi (konfigurasi k = 6)**")
         st.markdown("""
-- **Cluster 0 (pemasukan terendah, hemat nominal)**: pemasukan dan pengeluaran paling rendah, tetapi porsi non-kebutuhan paling besar (±52% dari pengeluaran).
-- **Cluster 1 (pemasukan tertinggi, konsumtif)**: pemasukan, pengeluaran, non-kebutuhan, dan PayLater tertinggi, dengan sisa uang juga terbesar serta e-wallet terbanyak.
-- **Cluster 2 (menengah-bawah, sisa uang tipis)**: sisa uang paling sedikit dan penggunaan PayLater cukup sering, sehingga relatif rentan secara finansial.
+- **Cluster 0 (pemasukan terendah, hemat nominal)**: pemasukan dan pengeluaran paling rendah, tetapi porsi non-kebutuhan paling besar.
+- **Cluster 1 (pemasukan tertinggi, konsumtif)**: pemasukan, pengeluaran, non-kebutuhan, dan PayLater tertinggi, dengan sisa uang juga terbesar.
+- **Cluster 2 (menengah-bawah, sisa uang tipis)**: sisa uang paling sedikit dan penggunaan PayLater cukup sering.
 - **Cluster 3 (jarang nongkrong, pengeluaran terkendali)**: waktu nongkrong, transportasi, dan nominal non-kebutuhan paling rendah, tetapi sisa uangnya tetap kecil.
-- **Cluster 4 (pemasukan tinggi, relatif stabil)**: porsi non-kebutuhan paling kecil (±29%), sisa uang besar, dan PayLater tergolong rendah.
+- **Cluster 4 (pemasukan tinggi, relatif stabil)**: porsi non-kebutuhan paling kecil, sisa uang besar, dan PayLater tergolong rendah.
 - **Cluster 5 (sosial dan aktif belanja online, tanpa PayLater)**: nongkrong terlama, belanja online tersering, dan transportasi tertinggi, tetapi tidak memakai PayLater.
 """)
 
@@ -708,11 +708,10 @@ def page_agg(df_asli, X):
         st.markdown("""
 - **Cluster 0 (kos, E-Wallet)**: konsumsi digital aktif dengan jumlah e-wallet terbanyak dan penyesalan belanja tertinggi.
 - **Cluster 1 (rumah, E-Wallet)**: paling impulsif, paling sering memakai PayLater, dan sisa uang paling sedikit → rentan secara finansial.
-- **Cluster 2 (kos, Mobile Banking)**: pemasukan, pengeluaran, dan non-kebutuhan tertinggi, tetapi keuangan tetap stabil (sisa uang terbesar, penyesalan terendah).
-- **Cluster 3 (kos, Tunai)**: paling jarang nongkrong, perilaku impulsif rendah, dan sisa uang besar, tetapi penyesalan belanja tergolong tinggi.
-- **Cluster 4 (rumah, Mobile Banking)**: paling sosial (nongkrong terlama) dan impulsif tinggi, tetapi nominal PayLater nol.
-- **Cluster 5 (rumah, Tunai)**: pemasukan dan pengeluaran terendah, biaya transportasi tertinggi, dan paling tidak impulsif, tetapi nominal PayLater tertinggi.
-""")
+- **Cluster 2 (kos, Mobile Banking)**: pemasukan, pengeluaran tertinggi, tetapi keuangan tetap stabil (sisa uang terbesar, penyesalan terendah).
+- **Cluster 3 (kos, Tunai)**: perilaku impulsif rendah, dan sisa uang besar, tetapi penyesalan belanja tergolong tinggi.
+- **Cluster 4 (rumah, Mobile Banking)**:jam hiburan tertinggi  dan impulsif tinggi.
+- **Cluster 5 (rumah, Tunai)**: pemasukan dan pengeluaran terendah, biaya transportasi tertinggi
 
 
 def page_banding(df_asli, X):
