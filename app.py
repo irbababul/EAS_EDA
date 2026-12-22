@@ -711,7 +711,7 @@ def page_agg(df_asli, X):
 - **Cluster 2 (kos, Mobile Banking)**: pemasukan, pengeluaran tertinggi, tetapi keuangan tetap stabil (sisa uang terbesar, penyesalan terendah).
 - **Cluster 3 (kos, Tunai)**: perilaku impulsif rendah, dan sisa uang besar, tetapi penyesalan belanja tergolong tinggi.
 - **Cluster 4 (rumah, Mobile Banking)**:jam hiburan tertinggi  dan impulsif tinggi.
-- **Cluster 5 (rumah, Tunai)**: pemasukan dan pengeluaran terendah, biaya transportasi tertinggi
+- **Cluster 5 (rumah, Tunai)**: pemasukan dan pengeluaran terendah, biaya transportasi tertinggi""")
 
 
 def page_banding(df_asli, X):
